@@ -315,7 +315,7 @@ footer a {
 .card:hover {
   border-color: #9996ca;
 }
-.card h3 {
+.card h2 {
   font-size: 1.26rem;
 }
 .card p,
@@ -698,7 +698,7 @@ footer {
 .cards {
   margin-top: 24px;
 }
-.card h3 {
+.card h2 {
   color: #444186;
 }
 .card p {
@@ -738,4 +738,8 @@ footer {
   .lesson .visual .model-foot > span {
     max-width: 55px;
   }
+}
+
+.themeNav h2 {
+  font-size: 1.15rem;
 }

@@ -15,7 +15,29 @@ import {
   createTheme,
 } from "@mantine/core";
 import { ArrowUpRight, ExternalLink, ListFilter, Search } from "lucide-react";
-import "@mantine/core/styles.css";
+import "@mantine/core/styles/baseline.css";
+import "@mantine/core/styles/default-css-variables.css";
+import "@mantine/core/styles/global.css";
+import "@mantine/core/styles/UnstyledButton.css";
+import "@mantine/core/styles/VisuallyHidden.css";
+import "@mantine/core/styles/Loader.css";
+import "@mantine/core/styles/ScrollArea.css";
+import "@mantine/core/styles/Paper.css";
+import "@mantine/core/styles/Overlay.css";
+import "@mantine/core/styles/ModalBase.css";
+import "@mantine/core/styles/CloseButton.css";
+import "@mantine/core/styles/Drawer.css";
+import "@mantine/core/styles/Text.css";
+import "@mantine/core/styles/Anchor.css";
+import "@mantine/core/styles/Input.css";
+import "@mantine/core/styles/InlineInput.css";
+import "@mantine/core/styles/Button.css";
+import "@mantine/core/styles/Breadcrumbs.css";
+import "@mantine/core/styles/Accordion.css";
+import "@mantine/core/styles/Table.css";
+import "@mantine/core/styles/SegmentedControl.css";
+import "@mantine/core/styles/Stepper.css";
+import "@mantine/core/styles/FloatingIndicator.css";
 import "./style.css";
 import {
   classes,
@@ -222,7 +244,7 @@ function Home() {
       <div className="cards">
         {cards.map((c) => (
           <Link key={c.view} view={c.view} className="card">
-            <h3>{c.title}</h3>
+            <h2>{c.title}</h2>
             <p>{c.desc}</p>
           </Link>
         ))}
@@ -269,8 +291,8 @@ function Walk({ q, change }: { q: Query; change: (v: Query) => void }) {
         active={step}
         onStepClick={(v) => change(walkQ(q, v))}
       >
-        {steps.map((s) => (
-          <Stepper.Step key={s} label={s} aria-label={s} />
+        {steps.map((s, i) => (
+          <Stepper.Step key={s} label={s} aria-label={i + 1 + " " + s} />
         ))}
       </Stepper>
       <div className="lesson">
@@ -594,7 +616,7 @@ function Explore({ q, change }: { q: Query; change: (v: Query) => void }) {
       </div>
       <div className="exploreGrid">
         <aside className="panel themeNav">
-          <h3>Themes</h3>
+          <h2>Themes</h2>
           {["all", ...Object.keys(themes)].map((t) => (
             <button
               key={t}
@@ -1038,6 +1060,8 @@ if (root)
     <MantineProvider
       theme={createTheme({
         primaryColor: "indigo",
+        primaryShade: 7,
+        respectReducedMotion: true,
         defaultRadius: "md",
         fontFamily:
           'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
