@@ -92,16 +92,18 @@ test("atlas resolves the selected ruleset, subset, and rule", async () => {
   open("home");
   const u = userEvent.setup();
   await u.click(
-    screen.getByRole("button", { name: "Rulesets Certification Data Sharing" }),
+    screen.getByRole("button", {
+      name: "CDS Rulesets Certification Data Sharing",
+    }),
   );
   expect(screen.getByRole("heading", { name: "Subsets" })).toBeTruthy();
   await u.click(
     screen.getByRole("button", {
-      name: "Subsets General Provider Responsibilities",
+      name: "CSO Subsets General Provider Responsibilities",
     }),
   );
   await u.click(
-    screen.getByRole("button", { name: "Rules Availability Reporting" }),
+    screen.getByRole("button", { name: "AVR Rules Availability Reporting" }),
   );
   await waitFor(() =>
     expect(

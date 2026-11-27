@@ -139,7 +139,7 @@ export default function Atlas({
         </div>
         <div className="profile-tools">
           <SegmentedControl
-            color="teal"
+            color="#23624e"
             size="xs"
             aria-label="Certification type"
             value={type}
@@ -148,7 +148,7 @@ export default function Atlas({
           />
           <span className="class-label">Class</span>
           <SegmentedControl
-            color="teal"
+            color="#23624e"
             size="xs"
             aria-label="Assurance class"
             value={cls}

@@ -234,7 +234,18 @@ export default function Assembly({
                     key={p.key}
                     role="button"
                     tabIndex={0}
-                    aria-label={s.title + " " + p.name}
+                    aria-label={[
+                      p.label,
+                      solo >= 0 && cw > 45
+                        ? k === 2
+                          ? p.force
+                          : p.count + " " + (p.count === 1 ? "rule" : "rules")
+                        : "",
+                      s.title,
+                      p.name,
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
                     aria-pressed={active}
                     className={"atlas-part" + (active ? " is-active" : "")}
                     onFocus={() => setHover(p.key)}
