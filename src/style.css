@@ -555,8 +555,13 @@ footer {
   .lesson .visual {
     min-height: 270px;
   }
-  .stepper .mantine-Stepper-stepLabel {
-    display: none;
+  .stepper .mantine-Stepper-stepBody {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .exploreGrid {
     grid-template-columns: 1fr;
@@ -672,9 +677,7 @@ footer {
   .lessonNav {
     gap: 10px;
   }
-  .stepper .mantine-Stepper-stepBody {
-    display: none;
-  }
+
   .panel {
     min-width: 0;
   }

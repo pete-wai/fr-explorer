@@ -291,8 +291,8 @@ function Walk({ q, change }: { q: Query; change: (v: Query) => void }) {
         active={step}
         onStepClick={(v) => change(walkQ(q, v))}
       >
-        {steps.map((s, i) => (
-          <Stepper.Step key={s} label={s} aria-label={i + 1 + " " + s} />
+        {steps.map((s) => (
+          <Stepper.Step key={s} label={s} />
         ))}
       </Stepper>
       <div className="lesson">
