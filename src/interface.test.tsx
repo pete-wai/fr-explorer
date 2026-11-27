@@ -6,6 +6,7 @@ import userEvent from "@testing-library/user-event";
 import { MantineProvider } from "@mantine/core";
 import { App } from "./main";
 import { compare, profile } from "./data";
+vi.mock("./snapshot", () => import("./generated.json"));
 vi.mock("./Scene", () => ({ default: () => null }));
 beforeAll(() => {
   vi.stubGlobal(
@@ -86,4 +87,32 @@ test("direct comparison exposes each result group", () => {
     screen.getByRole("heading", { name: "20x Class A vs. 20x Class B" }),
   ).toBeTruthy();
   expect(screen.getByRole("button", { name: /Changed/ })).toBeTruthy();
+});
+test("atlas resolves the selected ruleset, subset, and rule", async () => {
+  open("home");
+  const u = userEvent.setup();
+  await u.click(
+    screen.getByRole("button", { name: "Rulesets Certification Data Sharing" }),
+  );
+  expect(screen.getByRole("heading", { name: "Subsets" })).toBeTruthy();
+  await u.click(
+    screen.getByRole("button", {
+      name: "Subsets General Provider Responsibilities",
+    }),
+  );
+  await u.click(
+    screen.getByRole("button", { name: "Rules Availability Reporting" }),
+  );
+  await waitFor(() =>
+    expect(
+      screen.getByRole("link", { name: "Open full rule" }).getAttribute("href"),
+    ).toContain("CDS-CSO-AVR"),
+  );
+});
+test("comparison overlay follows a shared profile link", () => {
+  open("home?section=CDS&subset=CSO&id=CDS-CSO-AVR&against=20x+B");
+  expect(screen.getByText("Changed", { selector: "b" })).toBeTruthy();
+  expect(document.querySelector(".compare-note")?.textContent).toContain(
+    "20x B: MUST",
+  );
 });

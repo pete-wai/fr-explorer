@@ -2,6 +2,8 @@
 
 An unofficial interactive guide to the FedRAMP Consolidated Rules for 2026. The walkthrough, class explorer, and comparisons use the public working branch `pwx-59-refactor-class-a` at revision [96477d7](https://github.com/FedRAMP/rules/tree/96477d78443d0bda1ee1731fa1ef7179e6b84e07).
 
+The opening rule atlas projects three layers of the resolved hierarchy into a rotatable exploded drawing. Selecting a tile loads its children and exact source text. Isolate a layer for a closer view, or overlay another profile to see shared, changed, and exclusive coverage. All geometry is generated locally from the rule data.
+
 ## Local development
 
 Run `mise install`, `mise exec -- npm ci`, and `mise exec -- npm run dev`. The development server binds to loopback. Run `mise exec -- npm test` and `mise exec -- npm run build` before committing. GitHub Pages serves the generated `docs/` directory from main.

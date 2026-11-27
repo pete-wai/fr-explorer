@@ -1,3 +1,4 @@
+import Atlas from "./Atlas";
 import { Suspense, lazy, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -95,7 +96,7 @@ function Action({
   children: React.ReactNode;
 }) {
   return (
-    <Button component="a" href={href(view, q)} color="indigo" radius="md">
+    <Button component="a" href={href(view, q)} color="teal" radius="md">
       {children}
     </Button>
   );
@@ -183,74 +184,6 @@ function Visual({
         </div>
       </div>
     </div>
-  );
-}
-const cards = [
-  {
-    view: "walkthrough",
-    title: "Guided walkthrough",
-    desc: "Follow a rule from certification type to its effective dates.",
-  },
-  {
-    view: "explore",
-    title: "Class explorer",
-    desc: "Browse the themes, rulesets, and subsets that apply to a class.",
-  },
-  {
-    view: "compare",
-    title: "Compare profiles",
-    desc: "See which obligations change across types or classes.",
-  },
-];
-function Home() {
-  const [cls, setCls] = useState("A");
-  return (
-    <>
-      <div className="hero">
-        <div className="hero-copy">
-          <h1>
-            Explore the
-            <br />
-            FedRAMP rules
-          </h1>
-          <p>
-            Compare 20x and Rev5, then see which obligations change from Class A
-            through D.
-          </p>
-          <div className="hero-actions">
-            <Action view="walkthrough" q={{ cls }}>
-              Start walkthrough
-            </Action>
-            <Link view="explore" q={{ cls }}>
-              Explore Class {cls}
-            </Link>
-          </div>
-        </div>
-        <Visual value={cls} onPick={setCls} />
-      </div>
-      <div className="stats">
-        {[
-          [db.total, "rules"],
-          [Object.keys(db.rulesets).length, "rulesets"],
-          [6, "themes"],
-          [4, "classes"],
-        ].map(([n, s]) => (
-          <div key={s}>
-            <strong>{n}</strong>
-            <span>{s}</span>
-          </div>
-        ))}
-      </div>
-      <div className="cards">
-        {cards.map((c) => (
-          <Link key={c.view} view={c.view} className="card">
-            <h2>{c.title}</h2>
-            <p>{c.desc}</p>
-          </Link>
-        ))}
-      </div>
-      <Orientation />
-    </>
   );
 }
 function Orientation() {
@@ -772,6 +705,12 @@ function Detail({ q }: { q: Query }) {
         }
       />
       <article className="panel detail">
+        <Link
+          view="home"
+          q={{ type, cls, section: r.section, subset: r.subset, id: r.id }}
+        >
+          Locate in rule atlas
+        </Link>
         {s.status !== "stable" && <p>Source ruleset status: {s.status}</p>}
         <Force r={r} />
         <p className="statement">
@@ -845,6 +784,12 @@ function CompareView({ q, change }: { q: Query; change: (v: Query) => void }) {
         text="See which rules apply to each profile and where the wording, evidence, or timing changes."
       />
       <div className="panel">
+        <Link
+          view="home"
+          q={{ type: leftType, cls, against: rightType + " " + rightClass }}
+        >
+          View profiles in the atlas
+        </Link>
         <Choice
           label="Comparison"
           value={mode === "types" ? "Compare types" : "Compare classes"}
@@ -976,7 +921,7 @@ export function App() {
         compare: "Compare profiles",
         rule: q.id,
       }[view] ?? "CR26") + " · FedRAMP rules";
-  }, [view, q.id]);
+  }, [view, view === "rule" ? q.id : ""]);
   function change(next: Query) {
     const query = { ...q, ...next };
     Object.keys(query).forEach((k) => {
@@ -1002,14 +947,19 @@ export function App() {
       <header className="top">
         <div className="topInner">
           <Link view="home" className="brand">
-            <img src={import.meta.env.BASE_URL + "mark.svg"} alt="" />
+            <img
+              src={import.meta.env.BASE_URL + "mark.svg"}
+              width="33"
+              height="33"
+              alt=""
+            />
             CR26 <b>Explorer</b>
           </Link>
           <nav aria-label="Main navigation">
             {[
-              ["home", "Overview"],
+              ["home", "Rule atlas"],
               ["walkthrough", "Walkthrough"],
-              ["explore", "Explorer"],
+              ["explore", "Rule index"],
               ["compare", "Compare"],
             ].map(([v, label]) => (
               <a
@@ -1026,15 +976,22 @@ export function App() {
           </a>
         </div>
       </header>
-      <main id="main" tabIndex={-1}>
+      <main
+        id="main"
+        tabIndex={-1}
+        className={view === "home" ? "atlas-main" : undefined}
+      >
         <div className="context">
           <span>FedRAMP Consolidated Rules for 2026</span>
           <span className="version">{db.version} working draft</span>
         </div>
         {view === "home" ? (
-          <Home />
+          <Atlas q={q} change={change} />
         ) : view === "walkthrough" ? (
-          <Walk q={q} change={change} />
+          <>
+            <Walk q={q} change={change} />
+            <Orientation />
+          </>
         ) : view === "explore" ? (
           <Explore q={q} change={change} />
         ) : view === "compare" ? (
@@ -1059,7 +1016,7 @@ if (root)
   createRoot(root).render(
     <MantineProvider
       theme={createTheme({
-        primaryColor: "indigo",
+        primaryColor: "teal",
         primaryShade: 7,
         respectReducedMotion: true,
         defaultRadius: "md",

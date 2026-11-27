@@ -1,4 +1,4 @@
-import compiled from "./generated.json";
+import compiled from "./snapshot";
 export const source =
   "https://github.com/FedRAMP/rules/blob/96477d78443d0bda1ee1731fa1ef7179e6b84e07/fedramp-consolidated-rules.json";
 export type Rule = {
