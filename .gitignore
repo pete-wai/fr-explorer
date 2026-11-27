@@ -1,0 +1,4 @@
+node_modules/
+dist/
+src/generated.json
+.DS_Store
